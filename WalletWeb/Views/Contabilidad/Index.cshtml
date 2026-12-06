@@ -345,12 +345,16 @@
             cargarEditarSelect2('divisa','#divisaSelectEditar','editarSelectDivisa');
             cargarSelect2Cuenta();
             cargarEditarSelect2('cuentawallet','#cuentaSelectEditar','editarSelectCuenta');
-            cargarSelect2Categoria();
-            cargarEditarSelect2('categoria','#categoriaSelectEditar','editarSelectCategoria');
+            const select = document.getElementById('editarTipoMovimiento');
+            select.dispatchEvent(new Event('change'));
+            // cargarSelect2Categoria();
+            // cargarEditarSelect2('categoria','#categoriaSelectEditar','editarSelectCategoria');
         });
 
         $('#editarTipoMovimiento, #crearTipoMovimiento').on('change', function() {
             var tipoMovimiento = $(this).val();
+            const select = document.getElementById('crearTipoMovimiento');
+            select.value = tipoMovimiento;
             $('#categoriaSelectCrear, #categoriaSelectEditar').val(null).trigger('change');
             cargarSelect2Categoria(tipoMovimiento);
             cargarEditarSelect2('categoria','#categoriaSelectEditar','editarSelectCategoria');
