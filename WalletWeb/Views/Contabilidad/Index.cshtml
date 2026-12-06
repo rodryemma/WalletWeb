@@ -43,7 +43,7 @@
 
     <div class="row g-3">
 
-        <div class="col-sm-6">
+        <div class="col-sm-5">
             <div class="p-2 bg-light border rounded shadow-sm d-flex align-items-center">
                 <span class="text-muted small">Por movimiento</span>
                 <select id="tipoMovimientoSelect" class="form-select form-select-sm w-auto ms-2">
@@ -54,13 +54,31 @@
             </div>
         </div>
 
-        <div class="col-sm-6">
+        <div class="col-sm-7">
             <div class="p-2 bg-light border rounded shadow-sm d-flex align-items-center flex-wrap gap-2">
                 <div class="text-muted small">Por fecha</div>
                 <label class="small fw-bold mb-0">Desde:</label>
                 <input type="date" id="fechaDesde" class="form-control form-control-sm w-auto">
                 <label class="small fw-bold mb-0">Hasta:</label>
                 <input type="date" id="fechaHasta" class="form-control form-control-sm w-auto">
+
+                <!-- Navegación -->
+                <div class="d-flex align-items-center gap-2 ms-auto">
+                    <button type="button" id="btnAtras" class="btn btn-sm btn-outline-secondary" title="Retroceder">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+
+                    <select id="selPeriodo" class="form-select form-select-sm w-auto">
+                        <option value="dia">Día</option>
+                        <option value="mes">Mes</option>
+                        <option value="anio">Año</option>
+                    </select>
+
+                    <button type="button" id="btnAdelante" class="btn btn-sm btn-outline-secondary" title="Adelantar">
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+
             </div>
         </div>
 
@@ -331,6 +349,7 @@
             cargarModalEditar();
             cargarModalCrear();
             accionSelectMoneda();
+            accionBotonFecha();
 
             await cargarDolarCCL();
             await actualizarBotonCcl();
@@ -762,6 +781,75 @@
                 }
 
             });
+        }
+
+        function accionBotonFecha(){
+            // const fechaDesde = document.getElementById("fechaDesde");
+            // const selPeriodo = document.getElementById("selPeriodo");
+            // document.getElementById("btnAtras").addEventListener("click", () => mover(-1));
+            // document.getElementById("btnAdelante").addEventListener("click", () => mover(1));
+            const fechaDesde = document.getElementById("fechaDesde");
+            const fechaHasta = document.getElementById("fechaHasta");
+            const selPeriodo = document.getElementById("selPeriodo");
+            const btnAdelante = document.getElementById("btnAdelante");
+            fechaDesde.addEventListener("change", actualizarBoton);
+            fechaHasta.addEventListener("change", actualizarBoton);
+            selPeriodo.addEventListener("change", actualizarBoton);
+
+            document.getElementById("btnAtras").addEventListener("click", () => mover(-1));
+            btnAdelante.addEventListener("click", () => mover(1));
+
+            actualizarBoton();
+        }
+
+        function formatear(f) {
+            const y = f.getFullYear();
+            const m = String(f.getMonth() + 1).padStart(2, "0");
+            const d = String(f.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function mover(direccion) {
+            const periodo = selPeriodo.value;
+
+            const f = fechaDesde.value
+                ? new Date(fechaDesde.value + "T00:00:00")
+                : new Date();
+
+            const dia = f.getDate();
+
+            if (periodo === "dia") {
+                f.setDate(dia + direccion);
+            } else if (periodo === "mes") {
+                f.setDate(1);
+                f.setMonth(f.getMonth() + direccion);
+                const ultimoDia = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate();
+                f.setDate(Math.min(dia, ultimoDia));
+            } else if (periodo === "anio") {
+                f.setDate(1);
+                f.setFullYear(f.getFullYear() + direccion);
+                const ultimoDia = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate();
+                f.setDate(Math.min(dia, ultimoDia));
+            }
+
+            let nuevaFecha = formatear(f);
+
+            // Desde no puede pasar de Hasta
+            if (fechaHasta.value && nuevaFecha > fechaHasta.value) {
+                nuevaFecha = fechaHasta.value;
+            }
+
+            // Si no cambió nada, no disparo el evento
+            if (nuevaFecha === fechaDesde.value) return;
+
+            fechaDesde.value = nuevaFecha;
+            fechaDesde.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+
+        // Deshabilita "adelantar" cuando Desde ya alcanzó a Hasta
+        function actualizarBoton() {
+            btnAdelante.disabled = !!(fechaDesde.value && fechaHasta.value &&
+                                      fechaDesde.value >= fechaHasta.value);
         }
 
 

@@ -422,7 +422,8 @@ namespace Infra.DataAccess.Repository
                                      TipoMovimiento = @TipoMovimiento,
                                      ValorCCL = @ValorCCL,
                                      DivisaId = @DivisaId,
-                                     CuentaWalletId = @CuentaWalletId
+                                     CuentaWalletId = @CuentaWalletId,
+                                     CategoriaId = @CategoriaId
                                  WHERE Id = @Id";
 
                     using (MySqlCommand comando = new MySqlCommand(sqlString, c))
@@ -438,6 +439,8 @@ namespace Infra.DataAccess.Repository
                         comando.Parameters.AddWithValue("@Id", xContabilidad.Id);
                         comando.Parameters.AddWithValue("@DivisaId", xContabilidad.DivisaId);
                         comando.Parameters.AddWithValue("@CuentaWalletId", xContabilidad.CuentaWalletId);
+                        comando.Parameters.AddWithValue("@CategoriaId", xContabilidad.CategoriaId);
+
 
                         var filasRta = await comando.ExecuteNonQueryAsync();
 

@@ -83,7 +83,8 @@ namespace UI.WalletWeb.Controllers
                 TipoMovimiento = transaccion.TipoMovimiento,
                 ValorCCL = transaccion.ValorCCL,
                 DivisaId = transaccion.DivisaId,
-                CuentaWalletId = transaccion.CuentaWalletId
+                CuentaWalletId = transaccion.CuentaWalletId,
+                CategoriaId = transaccion.CategoriaId
             };
 
             var transacciones = await _contabilidaService.EditarContabilidadPersonalAsyncService(editContabilidad);
