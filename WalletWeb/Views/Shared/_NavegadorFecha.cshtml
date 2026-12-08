@@ -1,24 +1,71 @@
-﻿<div class="p-2 bg-light border rounded shadow-sm d-flex align-items-center flex-wrap gap-2">
-    <div class="text-muted small">Por fecha</div>
-    <label class="small fw-bold mb-0">Desde:</label>
-    <input type="date" id="fechaDesde" class="form-control form-control-sm w-auto">
-    <label class="small fw-bold mb-0">Hasta:</label>
-    <input type="date" id="fechaHasta" class="form-control form-control-sm w-auto">
+﻿<div class="p-2 bg-light border rounded shadow-sm d-flex align-items-start flex-wrap gap-3">
+    <div class="text-muted small mt-1">Por fecha</div>
 
-    <div class="btn-group btn-group-sm ms-1" role="group" aria-label="Navegar por período">
-        <button type="button" id="btnAtras" class="btn btn-outline-secondary px-2 py-0" title="Retroceder">
-            <i class="bi bi-chevron-left"></i>
-        </button>
+    <!-- DESDE -->
+    <div>
+        <div class="d-flex align-items-center gap-2">
+            <label class="small fw-bold mb-0">Desde:</label>
+            <input type="date" id="fechaDesde" class="form-control form-control-sm w-auto">
 
-        <select id="selPeriodo" class="form-select form-select-sm rounded-0 border-secondary py-0 ps-2 pe-4"
-                style="width:auto; font-size:.8rem;">
-            <option value="dia">DD</option>
-            <option value="mes">MM</option>
-            <option value="anio">AA</option>
-        </select>
+            <button type="button" class="btn btn-outline-secondary btn-sm px-2 py-0"
+                    data-bs-toggle="collapse" data-bs-target="#panelPeriodoDesde"
+                    aria-expanded="false" aria-controls="panelPeriodoDesde"
+                    title="Navegar por período">
+                <i class="bi bi-calendar-range"></i>
+            </button>
+        </div>
 
-        <button type="button" id="btnAdelante" class="btn btn-outline-secondary px-2 py-0" title="Adelantar">
-            <i class="bi bi-chevron-right"></i>
-        </button>
+        <div class="collapse mt-2" id="panelPeriodoDesde">
+            <div class="btn-group btn-group-sm" role="group" aria-label="Navegar Desde">
+                <button type="button" id="btnAtrasDesde" class="btn btn-outline-secondary px-2 py-0" title="Retroceder">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <select id="selPeriodoDesde" class="form-select form-select-sm rounded-0 border-secondary py-0 ps-2 pe-4"
+                        style="width:auto; font-size:.8rem;">
+                    <option value="dia">DD</option>
+                    <option value="mes">MM</option>
+                    <option value="anio">AA</option>
+                </select>
+
+                <button type="button" id="btnAdelanteDesde" class="btn btn-outline-secondary px-2 py-0" title="Adelantar">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HASTA -->
+    <div>
+        <div class="d-flex align-items-center gap-2">
+            <label class="small fw-bold mb-0">Hasta:</label>
+            <input type="date" id="fechaHasta" class="form-control form-control-sm w-auto">
+
+            <button type="button" class="btn btn-outline-secondary btn-sm px-2 py-0"
+                    data-bs-toggle="collapse" data-bs-target="#panelPeriodoHasta"
+                    aria-expanded="false" aria-controls="panelPeriodoHasta"
+                    title="Navegar por período">
+                <i class="bi bi-calendar-range"></i>
+            </button>
+        </div>
+
+        <div class="collapse mt-2" id="panelPeriodoHasta">
+            <div class="btn-group btn-group-sm" role="group" aria-label="Navegar Hasta">
+                <button type="button" id="btnAtrasHasta" class="btn btn-outline-secondary px-2 py-0" title="Retroceder">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <select id="selPeriodoHasta" class="form-select form-select-sm rounded-0 border-secondary py-0 ps-2 pe-4"
+                        style="width:auto; font-size:.8rem;">
+                    <option value="dia">DD</option>
+                    <option value="mes">MM</option>
+                    <option value="anio">AA</option>
+                </select>
+
+                <button type="button" id="btnAdelanteHasta" class="btn btn-outline-secondary px-2 py-0" title="Adelantar">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
     </div>
 </div>

@@ -325,13 +325,7 @@
             cargarModalEditar();
             cargarModalCrear();
             accionSelectMoneda();
-            crearNavegadorFecha({
-                 desde: "fechaDesde",
-                 hasta: "fechaHasta",
-                 periodo: "selPeriodo",
-                 btnAtras: "btnAtras",
-                 btnAdelante: "btnAdelante"
-             });
+            cargarNavegadorFecha();
 
             await cargarDolarCCL();
             await actualizarBotonCcl();
@@ -766,6 +760,23 @@
                     }
                 }
 
+            });
+        }
+
+        function cargarNavegadorFecha(){
+            crearNavegadorRango({
+            desde: {
+                input: "fechaDesde",
+                periodo: "selPeriodoDesde",
+                btnAtras: "btnAtrasDesde",
+                btnAdelante: "btnAdelanteDesde"
+            },
+            hasta: {
+                input: "fechaHasta",
+                periodo: "selPeriodoHasta",
+                btnAtras: "btnAtrasHasta",
+                btnAdelante: "btnAdelanteHasta"
+            }
             });
         }
 

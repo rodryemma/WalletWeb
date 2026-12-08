@@ -147,13 +147,7 @@
             cargarDateDesdeHasta();
             cargarGraficoContabilidad();
             accionSelectMonedaBar();
-            crearNavegadorFecha({
-                 desde: "fechaDesde",
-                 hasta: "fechaHasta",
-                 periodo: "selPeriodo",
-                 btnAtras: "btnAtras",
-                 btnAdelante: "btnAdelante"
-             });
+            cargarNavegadorFechaBar();
 
             cargarModalConDiccionario(diccionarioCategoriaGlobal);
             aplicarCambios();
@@ -471,6 +465,23 @@
             }
 
             $('#listaSeleccionadas').html(html);
+        }
+
+        function cargarNavegadorFechaBar(){
+            crearNavegadorRango({
+            desde: {
+                input: "fechaDesde",
+                periodo: "selPeriodoDesde",
+                btnAtras: "btnAtrasDesde",
+                btnAdelante: "btnAdelanteDesde"
+            },
+            hasta: {
+                input: "fechaHasta",
+                periodo: "selPeriodoHasta",
+                btnAtras: "btnAtrasHasta",
+                btnAdelante: "btnAdelanteHasta"
+            }
+            });
         }
     </script>
 }

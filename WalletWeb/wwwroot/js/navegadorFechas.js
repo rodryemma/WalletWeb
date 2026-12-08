@@ -1,9 +1,23 @@
-﻿function crearNavegadorFecha({ desde, hasta, periodo, btnAtras, btnAdelante }) {
-    const fechaDesde = document.getElementById(desde);
-    const fechaHasta = document.getElementById(hasta);
-    const selPeriodo = document.getElementById(periodo);
-    const btnAtr = document.getElementById(btnAtras);
-    const btnAde = document.getElementById(btnAdelante);
+﻿function crearNavegadorRango({ desde, hasta }) {
+    const el = (id) => document.getElementById(id);
+
+    const fechaDesde = el(desde.input);
+    const fechaHasta = el(hasta.input);
+
+    const nav = {
+        desde: {
+            input: fechaDesde,
+            periodo: el(desde.periodo),
+            atras: el(desde.btnAtras),
+            adelante: el(desde.btnAdelante)
+        },
+        hasta: {
+            input: fechaHasta,
+            periodo: el(hasta.periodo),
+            atras: el(hasta.btnAtras),
+            adelante: el(hasta.btnAdelante)
+        }
+    };
 
     function formatear(f) {
         const y = f.getFullYear();
@@ -12,51 +26,74 @@
         return `${y}-${m}-${d}`;
     }
 
-    function mover(direccion) {
-        const f = fechaDesde.value
-            ? new Date(fechaDesde.value + "T00:00:00")
-            : new Date();
-
+    function desplazar(valor, periodo, direccion) {
+        const f = valor ? new Date(valor + "T00:00:00") : new Date();
         const dia = f.getDate();
-        const p = selPeriodo.value;
 
-        if (p === "dia") {
+        if (periodo === "dia") {
             f.setDate(dia + direccion);
-        } else if (p === "mes") {
+        } else if (periodo === "mes") {
             f.setDate(1);
             f.setMonth(f.getMonth() + direccion);
             const ultimo = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate();
             f.setDate(Math.min(dia, ultimo));
-        } else if (p === "anio") {
+        } else if (periodo === "anio") {
             f.setDate(1);
             f.setFullYear(f.getFullYear() + direccion);
             const ultimo = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate();
             f.setDate(Math.min(dia, ultimo));
         }
+        return formatear(f);
+    }
 
-        let nueva = formatear(f);
+    function mover(cual, direccion) {
+        const { input, periodo } = nav[cual];
+        let nueva = desplazar(input.value, periodo.value, direccion);
 
-        if (fechaHasta.value && nueva > fechaHasta.value) {
+        if (cual === "desde" && fechaHasta.value && nueva > fechaHasta.value) {
             nueva = fechaHasta.value;
         }
+        if (cual === "hasta" && fechaDesde.value && nueva < fechaDesde.value) {
+            nueva = fechaDesde.value;
+        }
 
-        if (nueva === fechaDesde.value) return;
+        if (nueva === input.value) return;
 
-        fechaDesde.value = nueva;
-        fechaDesde.dispatchEvent(new Event("change", { bubbles: true }));
+        input.value = nueva;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
     }
 
-    function actualizarBoton() {
-        btnAde.disabled = !!(fechaDesde.value && fechaHasta.value &&
-            fechaDesde.value >= fechaHasta.value);
+    function actualizarBotones() {
+        const d = fechaDesde.value;
+        const h = fechaHasta.value;
+        const igualOInvertido = !!(d && h && d >= h);
+
+        nav.desde.adelante.disabled = igualOInvertido;
+        nav.hasta.atras.disabled = igualOInvertido;
     }
 
-    fechaDesde.addEventListener("change", actualizarBoton);
-    fechaHasta.addEventListener("change", actualizarBoton);
-    selPeriodo.addEventListener("change", actualizarBoton);
+    function validarRango(origen) {
+        const d = fechaDesde.value;
+        const h = fechaHasta.value;
 
-    btnAtr.addEventListener("click", () => mover(-1));
-    btnAde.addEventListener("click", () => mover(1));
+        if (d && h && d > h) {
+            if (origen === "desde") fechaDesde.value = h;
+            else fechaHasta.value = d;
+        }
 
-    actualizarBoton();
+        fechaDesde.max = fechaHasta.value || "";
+        fechaHasta.min = fechaDesde.value || "";
+
+        actualizarBotones();
+    }
+
+    fechaDesde.addEventListener("change", () => validarRango("desde"));
+    fechaHasta.addEventListener("change", () => validarRango("hasta"));
+
+    nav.desde.atras.addEventListener("click", () => mover("desde", -1));
+    nav.desde.adelante.addEventListener("click", () => mover("desde", 1));
+    nav.hasta.atras.addEventListener("click", () => mover("hasta", -1));
+    nav.hasta.adelante.addEventListener("click", () => mover("hasta", 1));
+
+    validarRango();
 }
